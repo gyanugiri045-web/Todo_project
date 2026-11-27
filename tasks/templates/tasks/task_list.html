@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reyan Todo</title>
+    <style>
+        body { font-family: Courier New; background:hsl(0, 100.00%, 100.10%) }
+        .box { max-width: 600px; min-height:400px; margin: 70px auto; background:hsl(0, 100.00%, 99.10%);
+               padding: 50px; border-radius: 16px;
+               box-shadow: 0 4px 14px rgba(217, 214, 214, 0.64); }
+        h1 { text-align: center; margin-top: 0; color:rgb(74, 6, 6) }
+        .add-form { display: flex; gap: 8px; margin-bottom: 24px; }
+        .add-form p { flex: 1; margin: 0; }
+        .add-form input[type=text] { width: 100%; padding: 10px; font-size: 15px;
+                                     border: 2px solid #333; border-radius: 4px;
+                                     box-sizing: border-box; }
+        button, .btn { padding: 8px 14px; border: 2px solid #333; background: white;
+                       border-radius: 4px; cursor: pointer; font-size: 14px;
+                       text-decoration: none; color: #000; }
+        .btn-delete:hover { background:rgb(226, 224, 218); }
+        .btn-update:hover { background:rgb(222, 220, 220); }
+        ol { list-style: decimal; padding-left: 28px; }
+        li { margin-bottom: 15px; }
+        .task-row { display: flex; align-items: center; justify-content: space-between; }
+        .done { text-decoration: line-through; color: gray; }
+        .title { color: #000; text-decoration: none; }
+        .title.done { color: gray; text-decoration: line-through; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Reyan's Todo App</h1>
+
+        <form method="post" class="add-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Add</button>
+        </form>
+
+        <ol>
+            <h2 class="list-heading">Task list</h2>
+            {% for task in tasks %}
+                <li>
+                    <div class="task-row">
+                        <a href="{% url 'task_toggle' task.pk %}"
+                           class="title {% if task.completed %}done{% endif %}">
+                            {{ task.title }}
+                        </a>
+                        <span>
+                            <a href="{% url 'task_update' task.pk %}" class="btn btn-update">Update</a>
+                            <a href="{% url 'task_delete' task.pk %}" class="btn btn-delete">Delete</a>
+                        </span>
+                    </div>
+                </li>
+            {% empty %}
+                <li>No tasks yet.</li>
+            {% endfor %}
+        </ol>
+    </div>
+</body>
+</html>

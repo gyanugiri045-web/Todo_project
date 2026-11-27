@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Task</title>
+    <style>
+        body { font-family:  Courier New, sans-serif; background:rgb(255, 255, 255); }
+        .box { max-width: 500px; margin: 50px auto; background:hsl(0, 100.00%, 99.10%);
+               padding: 45px; border-radius: 16px;
+               box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+        input[type=text] { width: 100%; padding: 10px; font-size: 15px;
+                           border: 2px solid #333; border-radius: 4px;
+                           box-sizing: border-box; }
+        button, a { padding: 8px 14px; border: 2px solid #333; background: white;
+                    border-radius: 4px; cursor: pointer; text-decoration: none;
+                    color: #000; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Update Task</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save</button>
+            <a href="{% url 'task_list' %}">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
